@@ -1,0 +1,138 @@
+{
+  "info_lot": {
+    "sumber_lot": "internal test data (simulation of a single harvest lot)",
+    "n_sampel_lot": 1250,
+    "n_tak_terklasifikasi": 0,
+    "persen_tak_terklasifikasi": 0.0,
+    "n_tak_pasti": 0,
+    "persen_tak_pasti": 0.0
+  },
+  "kasus": [
+    {
+      "kode": "A",
+      "kunci": "campuran_varietas",
+      "judul": "Harvest/Seed Mixed by Type or Variety",
+      "mengapa_urgen": "Seeds mixed by type fetch a lower price, cannot be certified as seed, and cause crops to grow unevenly. A mix that has already been planted is only discovered months later, when the loss has already occurred.",
+      "status": "kritis",
+      "status_label_petani": "IMMEDIATE ACTION NEEDED",
+      "angka": {
+        "n_terklasifikasi": 1250,
+        "kelas_dominan": "Class_C_Compacta",
+        "kemurnian_persen": 20.0,
+        "campuran_persen": 80.0,
+        "komposisi_persen": {
+          "Class_C_Compacta": 20.0,
+          "Class_E_Silindris": 20.0,
+          "Class_A_Rondala": 20.0,
+          "Class_B_Ovalis": 20.0,
+          "Class_D_Elongata": 20.0
+        },
+        "ciri_pembeda_per_kelas": {
+          "Class_A_Rondala": "short axis (minor axis) length is relatively low; shape elongation (eccentricity) is relatively low",
+          "Class_B_Ovalis": "long axis (major axis) length is relatively high; shape elongation (eccentricity) is relatively high",
+          "Class_C_Compacta": "roundness is relatively high; area size is relatively high",
+          "Class_D_Elongata": "short axis (minor axis) length is relatively low; shape elongation (eccentricity) is relatively high",
+          "Class_E_Silindris": "long axis (major axis) length is relatively high; shape elongation (eccentricity) is relatively low"
+        }
+      },
+      "temuan_teknis": "Predicted lot purity is 20.0% (dominant class Class_C_Compacta); safe threshold >= 95%, critical < 85%.",
+      "narasi_petani": "This sample is quite heavily mixed: Class_C_Compacta is only 20.0% while the rest is Class_E_Silindris 20.0%, Class_A_Rondala 20.0%, Class_B_Ovalis 20.0%, Class_D_Elongata 20.0%. A lot like this is not yet fit to be sold as a single type or used as seed before it is separated.",
+      "langkah_penanganan": [
+        "Separate the seeds by their shape characteristics. Type Class_A_Rondala: short axis (minor axis) length is relatively low; shape elongation (eccentricity) is relatively low. Type Class_B_Ovalis: long axis (major axis) length is relatively high; shape elongation (eccentricity) is relatively high. Type Class_C_Compacta: roundness is relatively high; area size is relatively high. Type Class_D_Elongata: short axis (minor axis) length is relatively low; shape elongation (eccentricity) is relatively high.",
+        "Sort in stages: for small quantities, sort by hand on a contrasting-colored surface; for large quantities, use sieves or a sorting machine. Repeat until each group looks uniform.",
+        "Store each group in a separate sack/container and label it (type, harvest date, plot of origin).",
+        "Sell each group as its own type. Do not use a lot that is still mixed as planting seed.",
+        "If the seeds will be sold or planted as seed, take a sample to BPSB (Seed Certification and Surveillance Center) or the field agricultural extension officer (PPL) for a purity test."
+      ],
+      "langkah_pencegahan": [
+        "Plant each type in a separate plot and provide a barrier or spacing between plots.",
+        "Clean harvesting tools, threshers, tarpaulins, and sacks every time you switch types.",
+        "Harvest, dry, and store each type separately; label them starting in the field.",
+        "Check purity after every harvest, before storing or selling."
+      ],
+      "solusi_teknis": [
+        "Make lot purity (the share of the dominant predicted class) a fixed indicator per lot; raise a warning if it falls below ambang_kemurnian_aman.",
+        "Audit low-confidence rules on class pairs that are often confused, then add distinguishing rules (see the prompt recommendations).",
+        "The IF-THEN rules can be executed as separation logic on a sorting machine.",
+        "This system is a screening aid, not a replacement for official purity testing by a laboratory/BPSB."
+      ],
+      "kapan_ahli": "Contact the PPL or BPSB if the lot will be sold/planted as seed, or if the mix is still large after re-sorting."
+    },
+    {
+      "kode": "B",
+      "kunci": "biji_abnormal",
+      "judul": "Damaged, Defective, or Abnormally Shaped Seeds",
+      "mengapa_urgen": "Damaged seeds (cracked, shriveled, moldy, pest-infested) spread problems quickly in storage: a few damaged seeds can lower the quality and price of the whole lot. Certain molds also produce toxins (mycotoxins) that are dangerous if consumed. Post-harvest loss is among the biggest losses for farmers.",
+      "status": "aman",
+      "status_label_petani": "SAFE",
+      "angka": {
+        "n_dicek": 1250,
+        "n_abnormal": 0,
+        "abnormal_persen": 0.0,
+        "ambang_waspada_persen": 3.0,
+        "ambang_kritis_persen": 10.0,
+        "ciri_paling_sering_menyimpang": []
+      },
+      "temuan_teknis": "0 of 1250 samples (0.0%) deviate on >= 3 features relative to all classes; warning >= 3%, critical >= 10%.",
+      "narasi_petani": "Only 0.0% of seeds look oddly shaped compared with normal seeds. This amount is still within a reasonable range.",
+      "langkah_penanganan": [
+        "Sort and set aside seeds with odd shapes before storing or selling; do not mix them back in.",
+        "Do not consume or sell for food any seeds that are moldy, smell musty, or have holes; destroy them away from the storehouse. Seeds that are only misshapen (not moldy) can be diverted to animal feed or other processing.",
+        "Check moisture content: if still damp, dry again until dry, then store in a dry, ventilated place, not touching the floor or wall directly.",
+        "Check for signs of storage pests (small holes, powder, insects), clean the storehouse, and carry out pest control as advised by the extension officer.",
+        "Record the harvest time and the threshing/hulling method. Cracked seeds are often related to threshing that is too harsh; shriveled seeds are often related to harvesting too early or water shortage during grain filling."
+      ],
+      "langkah_pencegahan": [
+        "Harvest at the right maturity stage, neither too early nor too late.",
+        "Adjust the thresher/huller so it is not too harsh.",
+        "Dry to a safe moisture content before storing; use clean, dry, covered containers.",
+        "Check samples regularly during storage."
+      ],
+      "solusi_teknis": [
+        "The normal reference is built from the mean and standard deviation of each class in the training data. A sample is flagged abnormal if it deviates (|z| > 3.0) on >= 3 features relative to ALL classes, so that samples of other classes in a mixed lot are not wrongly flagged as damaged.",
+        "Adjust ambang_z_fitur_menyimpang, min_fitur_menyimpang, and ambang_abnormal_* to the market's quality tolerance.",
+        "For more sensitive detection, compare with IsolationForest or a one-class SVM trained on healthy seed data.",
+        "If labeled images of damaged seeds are available, add a 'rusak' (damaged) class so that it can be elicited as an explicit rule."
+      ],
+      "kapan_ahli": "Contact the extension officer/Agriculture Office if problem seeds increase from harvest to harvest, there is a musty smell or mold, or the seeds will be consumed/sold for food."
+    },
+    {
+      "kode": "C",
+      "kunci": "ukuran_tidak_seragam",
+      "judul": "Uneven Size (Quality and Selling Price)",
+      "mengapa_urgen": "The selling price of a harvest is generally determined by quality grade and size uniformity. A lot with mixed sizes tends to be priced by its worst size, and if used as seed it makes the crop grow unevenly, so the next harvest is also uneven.",
+      "status": "aman",
+      "status_label_petani": "SAFE",
+      "angka": {
+        "fitur_ukuran": "Area",
+        "cv_lot_persen": 7.59,
+        "cv_acuan_persen": 8.06,
+        "rasio_terhadap_acuan": 0.94,
+        "ukuran_kecil_persen": 14.6,
+        "ukuran_sedang_persen": 71.9,
+        "ukuran_besar_persen": 13.4
+      },
+      "temuan_teknis": "Lot CV of Area is 7.59% vs reference 8.06% (ratio 0.94); warning >= 1.25, critical >= 1.75.",
+      "narasi_petani": "Seed size in this sample is fairly uniform (about 71.9% are medium-sized, 14.6% are small, and 13.4% are large compared with the normal size of their type). This condition is good for the selling price and for even crop growth.",
+      "langkah_penanganan": [
+        "Do size grading: separate the seeds into 3 groups (small, medium, large) using graded sieves or a grading machine.",
+        "Sell each group to a suitable buyer; large, uniform groups are generally priced better, and small groups can be diverted to processing.",
+        "For planting seed, choose only groups that are uniform and healthy (generally medium to large size) so they grow evenly.",
+        "Record the plot and harvest date of each group to trace the cause of the unevenness."
+      ],
+      "langkah_pencegahan": [
+        "Harvest together on plots with the same planting age; avoid mixing harvests from different times.",
+        "Even out irrigation, fertilization, and plant spacing across the whole field.",
+        "Use a single seed type with uniform size (see Case A).",
+        "Compare size uniformity between plots and between seasons."
+      ],
+      "solusi_teknis": [
+        "Uniformity is measured with the coefficient of variation (CV) of the size feature (Area) per predicted class, compared with the training-data reference CV (ratio). Warning if the ratio is >= 1.25, critical if >= 1.75.",
+        "Small/medium/large grades use the size z-score relative to the predicted class (cut-off +/- 1); adjust to the actual commodity grading standard and buyers.",
+        "Add multi-plot data so that variation due to the field is separated from variation due to type.",
+        "The size feature is chosen automatically by _pilih_fitur_ukuran(); change it if necessary."
+      ],
+      "kapan_ahli": "Contact the extension officer if the unevenness occurs continuously in all plots (possibly a cultivation problem such as fertilizer, water, or seed), or to adjust quality-grade standards to local buyers."
+    }
+  ]
+}
